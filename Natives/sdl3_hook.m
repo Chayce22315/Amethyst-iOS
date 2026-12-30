@@ -145,7 +145,7 @@ void AmethystSDL3ApplyResolutionScale(void) {
     UIView *view = gSDLView;
     const char *renderer = getenv("AME_RENDERER");
     // MobileGL sizes its own surface
-    if (view == nil || (renderer != NULL && !strcmp(renderer, RENDERER_NAME_MOBILEGL))) return;
+    if (view == nil || (renderer != NULL && !strcmp(renderer, "libmobileglues.dylib"))) return;
 
     CGFloat base = view.window.screen.scale;
     if (base <= 0) base = UIScreen.mainScreen.scale;
