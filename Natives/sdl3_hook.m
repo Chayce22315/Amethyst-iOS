@@ -690,7 +690,7 @@ Java_org_lwjgl_sdl_SDL3Bridge_nativeSetGrabbing(JNIEnv *env, jclass clazz, jbool
     Java_org_lwjgl_glfw_CallbackBridge_nativeSetGrabbing(env, clazz, grabbing, 0.0f, 0.0f);
 }
 
-extern volatile bool AMControllerPassthrough;
+volatile bool AMControllerPassthrough = false;
 
 JNIEXPORT void JNICALL
 Java_org_lwjgl_sdl_SDL3Bridge_nativeSetControllerPassthrough(JNIEnv *env, jclass clazz, jboolean passthrough) {
