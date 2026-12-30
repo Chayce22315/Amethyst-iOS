@@ -5,12 +5,13 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       xcode: 16.4
-      java: 8
+      java: 17
     scripts:
       - name: Install build tools and submodules
         script: |
           set -euo pipefail
           brew install cmake ldid make wget
+          brew install --cask temurin@8
           export PATH="$(brew --prefix make)/bin:$PATH"
           git submodule update --init --recursive
       - name: Build and package IPA
