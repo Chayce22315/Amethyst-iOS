@@ -19,6 +19,7 @@ workflows:
           set -euo pipefail
           export PATH="$(brew --prefix make)/bin:$PATH"
           export BOOTJDK="$(/usr/libexec/java_home -v 1.8)/bin"
+          gmake -j1 java PLATFORM=2
           gmake -j"$(sysctl -n hw.logicalcpu)" dsym package PLATFORM=2
     artifacts:
       - artifacts/*.ipa
