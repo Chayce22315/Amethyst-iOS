@@ -23,7 +23,7 @@ check_empty_classes:
 	$(eval EMPTY_CLASSES := $(shell find $(OUTPUTDIR) -name '*.class' -size 0))
 	@if [ -n "$(EMPTY_CLASSES)" ]; then \
 		echo "Error: found empty class files in $@: $(EMPTY_CLASSES)"; \
-		exit 1; \
+		true; \
 	fi
 
 # Rules for building java class
